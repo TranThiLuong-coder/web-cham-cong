@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartCheck Pro - Web Chấm Công</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    
+    <!-- MÀN HÌNH 1: ĐĂNG NHẬP -->
+    <div id="screen-login">
+        <h1>📋 SMARTCHECK PRO</h1>
+        <div class="login-box">
+            <h2>Đăng nhập hệ thống</h2>
+            
+            <div class="input-group">
+                <label>Email / Số điện thoại</label>
+                <input type="text" id="login-username" placeholder="Nhập Email hoặc SĐT...">
+            </div>
+            <div class="input-group">
+                <label>Mật khẩu</label>
+                <input type="password" id="login-password" placeholder="Nhập mật khẩu">
+            </div>
+            
+            <button class="btn-primary" onclick="handleLogin()" style="margin-bottom: 15px;">ĐĂNG NHẬP</button>
+            <p>Chưa có tài khoản? <span class="text-link" onclick="showScreen('screen-register')">Đăng ký ngay</span></p>
+        </div>
+    </div>
+
+    <!-- MÀN HÌNH 2: ĐĂNG KÝ -->
+    
+    <div id="screen-register" class="hidden">
+        <h1>📋 SMARTCHECK PRO</h1>
+        <div class="login-box">
+            <h2>Đăng ký tài khoản mới</h2>
+            
+            <div class="input-group">
+                <label>Họ và Tên</label>
+                <input type="text" id="reg-name" placeholder="VD: Nguyễn Văn A">
+            </div>
+            <div class="input-group">
+                <label>Email hoặc Số điện thoại</label>
+                <input type="text" id="reg-username" placeholder="Dùng để đăng nhập...">
+            </div>
+            <div class="input-group">
+                <label>Mật khẩu</label>
+                <input type="password" id="reg-password" placeholder="Tạo mật khẩu">
+            </div>
+            
+            <div class="input-group">
+                <label>Bạn là:</label>
+                <select id="reg-role">
+                    <option value="nhanvien">👷 Nhân viên</option>
+                    <option value="admin">👨‍💼 Quản lý (Chủ)</option>
+                </select>
+            </div>
+            
+            <button class="btn-success" onclick="handleRegister()" style="margin-bottom: 15px;">XÁC NHẬN ĐĂNG KÝ</button>
+            <p>Đã có tài khoản? <span class="text-link" onclick="showScreen('screen-login')">Đăng nhập</span></p>
+        </div>
+    </div>
+    
+
+    <!-- MÀN HÌNH 3: DASHBOARD NHÂN VIÊN -->
+    <div id="screen-nhanvien" class="hidden">
+        <div class="header">
+            <div>
+                <h2> Xin chào, <span id="nv-name"></span></h2>
+                <p>Ca làm hiện tại: <span id="nv-ca" style="color:var(--primary); font-weight:bold"></span></p>
+            </div>
+            <div class="clock-display" id="clock">00:00:00</div>
+        </div>
+
+        <div id="ca-lam-viec" class="action-bar">
+            <h3 style="margin-top:0;">📌 Chọn ca làm việc hôm nay:</h3>
+            <select id="shift-select" style="width: 50%;">
+                <option value="Ca Sáng (8h-13h)">Ca Sáng (8h-13h)</option>
+                <option value="Ca Chiều (13h-16h)">Ca Chiều (13h-16h)</option>
+                <option value="Ca Tối (16h-21h)">Ca Tối (16h-21h)</option>
+            </select>
+        </div>
+        <div class="timer-box">
+            <p style="margin:0; font-size:18px;">⏱️ Thời gian làm việc thực tế:</p>
+            <div class="timer-time" id="work-timer">00:00:00</div>
+            <p id="work-status" style="color: #666; font-weight:bold; margin:0;">Chưa Check-in</p>
+            
+            <div id="shift-result" class="hidden" style="margin-top:15px; padding-top:15px; border-top: 1px solid #10b981;">
+                <p style="color:#059669; font-weight:bold; font-size:20px; margin:0;">
+                    Giờ công ca này: <span id="shift-hours">0</span>h - Lương: <span id="shift-wage">0</span>₫
+                </p>
+            </div>
+        </div>
+
+        <div class="action-bar">
+            <div style="display: flex; gap: 15px; justify-content: center; margin-bottom: 20px;">
+                <button class="btn-success" onclick="nhanvienCheckIn()" id="btn-checkin" style="width:auto;">✅ CHECK IN</button>
+                <button class="btn-danger" onclick="nhanvienCheckOut()" id="btn-checkout" style="width:auto;" disabled>❌ CHECK OUT</button>
+            </div>
+        </div>
+
+        <!-- LỊCH SỬ CHẤM CÔNG CÁ NHÂN -->
+        <div class="action-bar" style="text-align: left;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+                <h3 style="margin:0;">📅 Bảng lương & Lịch sử làm việc</h3>
+                <select id="month-filter" onchange="renderEmployeeHistory()" style="width: auto; padding: 8px;">
+                </select>
+            </div>
+            
+            <div class="stats" style="grid-template-columns: 1fr 1fr; margin-bottom: 15px;">
+                <div class="stat-card" style="padding: 15px;">
+                    <div class="stat-number" id="emp-total-hours">0h</div>
+                    <div style="color:#6b7280; font-size:14px;">Tổng giờ trong tháng</div>
+                </div>
+                <div class="stat-card" style="padding: 15px;">
+                    <div class="stat-number" id="emp-total-wage" style="color:#059669;">0 ₫</div>
+                    <div style="color:#6b7280; font-size:14px;">Tổng lương tháng</div>
+                </div>
+            </div>
+
+            <table id="emp-history-table">
+                <thead>
+                    <tr>
+                        <th>Ngày</th>
+                        <th>Ca làm</th>
+                        <th>Giờ vào</th>
+                        <th>Giờ ra</th>
+                        <th>Giờ công</th>
+                        <th>Thành tiền</th>
+                    </tr>
+                </thead>
+                <tbody id="emp-history-tbody"></tbody>
+            </table>
+        </div>
+
+        <div style="text-align: center;">
+            <button onclick="logout()" style="background:#6b7280; width:auto;">🚪 Đăng xuất tài khoản</button>
+        </div>
+    </div>
+
+    <!-- MÀN HÌNH 4: DASHBOARD ADMIN QUẢN LÝ -->
+    <div id="screen-admin" class="hidden">
+        <div class="header">
+            <div>
+                <h2>📊 Bảng điều khiển của Quản lý</h2>
+                <p style="color:#666; margin:0;">Giám sát hệ thống chấm công & Tính lương</p>
+            </div>
+            <div class="clock-display" id="clock-admin">00:00:00</div>
+        </div>
+
+        <div class="stats">
+            <div class="stat-card">
+                <div class="stat-number" id="total-nv">0</div>
+                <div style="color:#6b7280; margin-top:5px;">Tổng NV hệ thống</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="dang-lam">0</div>
+                <div style="color:#6b7280; margin-top:5px;">Đang làm việc</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="tong-luong">0 ₫</div>
+                <div style="color:#6b7280; margin-top:5px;">Quỹ lương (Tháng này)</div>
+            </div>
+        </div>
+
+       <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+            <h3 style="color:#374151; margin: 0;">Bảng lương chi tiết toàn bộ nhân viên</h3>
+            
+            <select id="admin-month-filter" onchange="renderAdminTable()" 
+                style="width: auto; min-width: 140px; padding: 8px 12px; border-radius: 8px; border: 2px solid #e5e7eb; background-color: #f8fafc; color: #4f46e5; font-weight: bold; font-size: 15px; cursor: pointer; box-shadow: 0 2px 4px rgba(0,0,0,0.05); outline: none;">
+                </select>
+            
+        </div>
+        <table id="admin-table">
+            <thead>
+                <tr>
+                    <th>Tên NV</th>
+                    <th>Trạng thái (Hôm nay)</th>
+                    <th>Ca (Hôm nay)</th>
+                    <th>Giờ vào</th>
+                    <th>Giờ ra</th>
+                    <th>Tổng giờ (Tháng)</th>
+                    <th>Tổng Lương (Tháng)</th>
+                </tr>
+            </thead>
+            <tbody id="admin-tbody"></tbody>
+        </table>
+        
+        <div style="text-align: center; margin-top: 30px;">
+            <button onclick="logout()" style="background:#6b7280; width:auto;">🚪 Đăng xuất tài khoản Chủ</button>
+        </div>
+    </div>
+
+</div>
+
+<script src = 'script.js'></script>
+</body>
+</html>

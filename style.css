@@ -1,0 +1,48 @@
+:root { --primary: #4f46e5; --success: #10b981; --danger: #ef4444; --bg: #f3f4f6; }
+        body { font-family: 'Segoe UI', sans-serif; background: var(--bg); margin: 0; display: flex; justify-content: center; min-height: 100vh; }
+        .container { width: 95%; max-width: 1000px; background: white; margin: 30px 0; padding: 30px; border-radius: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); height: fit-content; }
+        
+        h1, h2 { color: var(--primary); text-align: center; }
+        .hidden { display: none !important; }
+        
+        /* Form Đăng nhập & Đăng ký */
+        .login-box { max-width: 400px; margin: 50px auto; text-align: center; }
+        .input-group { margin-bottom: 15px; }
+        .input-group label { display: block; text-align: left; margin-bottom: 5px; font-weight: 600; color: #374151; }
+        input, select { padding: 12px; width: 100%; box-sizing: border-box; border: 2px solid #e5e7eb; border-radius: 8px; font-size: 16px; transition: 0.2s; }
+        input:focus, select:focus { border-color: var(--primary); outline: none; box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1); }
+        
+        button { padding: 12px 24px; border: none; border-radius: 8px; cursor: pointer; font-size: 16px; font-weight: 600; transition: 0.2s; width: 100%; }
+        .btn-primary { background: var(--primary); color: white; }
+        .btn-success { background: var(--success); color: white; }
+        .btn-danger { background: var(--danger); color: white; }
+        button:hover:not(:disabled) { opacity: 0.9; transform: translateY(-1px); }
+        button:disabled { background: #d1d5db; cursor: not-allowed; transform: none; color: #6b7280; }
+
+        .text-link { color: var(--primary); text-decoration: none; font-weight: 600; cursor: pointer; }
+        .text-link:hover { text-decoration: underline; }
+
+        /* Header Dashboard */
+        .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; padding-bottom: 20px; border-bottom: 2px solid #f3f4f6; }
+        .clock-display { background: #1f2937; color: white; padding: 10px 20px; border-radius: 8px; font-family: monospace; font-size: 24px; }
+        
+        /* Timer Box */
+        .timer-box { text-align: center; padding: 25px; background: #ecfdf5; border-radius: 12px; margin-bottom: 20px; border: 2px solid #10b981; }
+        .timer-time { font-size: 48px; font-weight: bold; color: #065f46; font-family: monospace; margin: 10px 0;}
+        
+        /* Thống kê & Bảng */
+        .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin-bottom: 20px; }
+        .stat-card { background: #f3f4f6; padding: 20px; border-radius: 8px; text-align: center; }
+        .stat-number { font-size: 28px; font-weight: bold; color: var(--primary); }
+        
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 14px; }
+        th, td { padding: 12px 10px; text-align: left; border-bottom: 1px solid #e5e7eb; }
+        th { background: var(--primary); color: white; }
+        tr:hover { background: #f9fafb; }
+        
+        .badge { padding: 6px 10px; border-radius: 20px; font-size: 12px; font-weight: bold; display:inline-block; }
+        .badge-late { background: #fee2e2; color: #991b1b; }
+        .badge-ontime { background: #d1fae5; color: #065f46; }
+        .badge-complete { background: #e0e7ff; color: #3730a3; }
+        
+        .action-bar { text-align: center; margin-bottom: 20px; padding: 20px; background: #f9fafb; border-radius: 8px; }
